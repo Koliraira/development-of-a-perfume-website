@@ -1,0 +1,321 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cinzel', serif;
+  background-color: #f4fdf8;
+  color: #2f4f4f;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5%;
+  background-color: #f4fdf8;
+  box-shadow: 0 2px 10px rgba(0, 80, 0, 0.1);
+  position: relative; /* Для логотипа */
+}
+
+.logo-img {
+  width: 120px;
+  height: auto;
+  aspect-ratio: 1/1;
+}
+
+/* Меню */
+.top-menu {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto; /* Лого + меню будут правильно выравнены */
+}
+
+.top-menu a {
+  color: #2f6633;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  transition: all 0.3s ease;
+  padding: 0.5rem;
+}
+
+.top-menu a:hover {
+  color: #195d3b;
+  transform: translateY(-2px);
+}
+
+.about {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #eafaf2;
+}
+
+.about h2 {
+  font-size: 2.5rem;
+  color: #2f4f4f;
+  margin-bottom: 20px;
+}
+
+.about p {
+  font-size: 1.2rem;
+  color: #456b53;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.featured-products {
+  padding: 60px 5%;
+  background-color: #f4fdf8;
+}
+
+.featured-products h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #2f4f4f;
+  margin-bottom: 40px;
+}
+
+.product-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  width: 280px;
+  transition: transform 0.3s ease;
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.product-card:hover {
+  transform: scale(1.05);
+}
+
+.testimonials {
+  background-color: #eafaf2;
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 2.2rem;
+  color: #2f4f4f;
+  margin-bottom: 30px;
+}
+
+.testimonial {
+  margin: 20px auto;
+  max-width: 600px;
+  font-style: italic;
+  color: #456b53;
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.footer {
+  background-color: #2f4f4f;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+}
+
+.footer a {
+  color: #d1f1e0;
+  text-decoration: none;
+}
+
+.catalog-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 40px 60px;
+  justify-content: center; /* Добавлено */
+  max-width: 960px; /* Или сколько тебе нужно */
+  margin: 0 auto; /* Центрирует по горизонтали */
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-image {
+  width: 100%;
+  height: 360px;
+  height: auto;
+  object-fit: contain;
+}
+
+.product-card h2 {
+  font-size: 22px;
+  color: #2d4830;
+  margin: 8px 0 4px;
+}
+
+.product-card .type {
+  font-style: italic;
+  color: #597c5b;
+  margin-bottom: 10px;
+}
+
+.product-card p {
+  color: #3b3b3b;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.product-card button {
+  background-color: #456944;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.product-card button:hover {
+  background-color: #3a583a;
+}
+
+/* Заголовок каталога */
+.catalog h1 {
+  font-size: 36px;
+  margin-top: 40px;
+  color: #2d4830;
+}
+
+/* Общий контейнер итога */
+#totalContainer {
+  text-align: center;
+  font-size: 20px;
+  color: #2f4f4f;
+  font-weight: bold;
+  margin-top: 30px;
+}
+
+/* Кнопка "Удалить" */
+.remove-button {
+  background-color: #f4cccc;
+  color: #8b1a1a;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.remove-button:hover {
+  background-color: #e29b9b;
+}
+
+/* Форма заказа */
+.order-form {
+  margin-top: 50px;
+  text-align: center;
+  display: none; /* Показывается только при наличии товаров */
+}
+
+.order-form h2 {
+  font-size: 28px;
+  color: #2f4f4f;
+  margin-bottom: 20px;
+}
+
+.order-form form {
+  display: inline-block;
+  max-width: 400px;
+  width: 100%;
+  text-align: left;
+}
+
+.order-form input,
+.order-form select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.order-form button {
+  width: 100%;
+  padding: 12px;
+  background-color: #456944;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.order-form button:hover {
+  background-color: #3a583a;
+}
+
+/* Сообщение об успешной отправке */
+.success-message {
+  margin-top: 30px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  color: #2e7d32;
+  display: none;
+}
+
+.empty-cart-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+}
+
+.empty-cart-message p {
+  font-size: 2.5rem;
+  color: #597c5b;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+.empty-cart-message a {
+  display: inline-block;
+  background-color: #456944;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.empty-cart-message a:hover {
+  background-color: #3a583a;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}

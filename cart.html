@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Корзина</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="baner3.png" alt="Логотип" class="logo-img">
+    <nav class="top-menu">
+      <a href="index.html">Главная</a>
+      <a href="catalog.html">Каталог</a>
+      <a href="cart.html">Корзина</a>
+    </nav>
+  </header>
+
+  <main class="catalog">
+    <div class="catalog-container" id="cartContainer"></div>
+
+    <div id="totalContainer"></div>
+
+    <div id="orderForm" class="order-form">
+      <h2>Оформление заказа</h2>
+      <form id="checkoutForm">
+        <input type="text" name="name" placeholder="Ваше имя" required>
+        <input type="tel" name="phone" placeholder="Телефон" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="delivery" required>
+          <option value="">Способ доставки</option>
+          <option value="courier">Курьер</option>
+          <option value="pickup">Самовывоз</option>
+        </select>
+        <button type="submit">Подтвердить заказ</button>
+      </form>
+    </div>
+
+    <div id="successMessage" class="success-message">Спасибо за заказ! Мы свяжемся с вами в ближайшее время.</div>
+  </main>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cartContainer');
+    const totalContainer = document.getElementById('totalContainer');
+    const orderForm = document.getElementById('orderForm');
+    const successMessage = document.getElementById('successMessage');
+
+    function updateCartDisplay() {
+      container.innerHTML = '';
+      totalContainer.innerHTML = '';
+      if (cart.length === 0) {
+        container.innerHTML = `
+  <div class="empty-cart-message">
+    <p>Корзина пуста</p>
+    <a href="catalog.html">Перейти в каталог</a>
+  </div>
+`;
+        orderForm.style.display = 'none';
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'product-card';
+        total += item.price;
+
+        div.innerHTML = `
+          <img class="product-image" src="${item.image}" alt="${item.title}">
+          <h2>${item.title}</h2>
+          <p class="type">${item.type}</p>
+          <p>${item.description}</p>
+          <p><strong>Цена: ${item.price} Br</strong></p>
+          <button class="remove-button" onclick="removeItem(${index})">Удалить</button>
+        `;
+        container.appendChild(div);
+      });
+
+      totalContainer.innerHTML = `<h3>Итого: ${cart.length} товар(а) на сумму ${total} Br</h3>`;
+      orderForm.style.display = 'block';
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartDisplay();
+    }
+
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      localStorage.removeItem('cart');
+      cart = [];
+      updateCartDisplay();
+      orderForm.style.display = 'none';
+      successMessage.style.display = 'block';
+    });
+
+    updateCartDisplay();
+  </script>
+</body>
+</html>
